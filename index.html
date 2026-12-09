@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Rock Ice Co. | Pure Ice Delivery South Africa</title>
+    <style>
+        :root {
+            --primary: #00A2FF;
+            --primary-hover: #0082CC;
+            --secondary: #4CC3FF;
+            --bg-dark: #0B0F19;
+            --bg-darker: #050810;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-white: #FFFFFF;
+            --text-muted: #94A3B8;
+            --whatsapp-green: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-darker);
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(11, 15, 25, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .brand-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .brand-name span {
+            color: var(--primary);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .header-cta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .phone-badge {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .phone-badge:hover {
+            background: rgba(0, 162, 255, 0.1);
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp-green);
+            color: #FFFFFF;
+            padding: 0.65rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ebe57;
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 9rem 2rem 5rem 2rem;
+            background: radial-gradient(circle at 75% 30%, rgba(0, 162, 255, 0.18) 0%, transparent 55%),
+                        linear-gradient(135deg, var(--bg-darker) 40%, #0a1726 100%);
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+            background: linear-gradient(90deg, #00A2FF, #4CC3FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 580px;
+        }
+
+        .delivery-alert-box {
+            background: rgba(0, 162, 255, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            color: #E2E8F0;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero-order {
+            background: var(--primary);
+            color: var(--text-white);
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-hero-order:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 162, 255, 0.3);
+        }
+
+        .btn-hero-call {
+            background: transparent;
+            color: var(--text-white);
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-hero-call:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #CBD5E1;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .badge-icon {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ice-card-preview {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 162, 255, 0.15);
+        }
+
+        .preview-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(0, 162, 255, 0.15);
+            border: 1px solid var(--primary);
+            padding: 0.35rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #4CC3FF;
+        }
+
+        /* Products Section */
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 3.5rem auto;
+        }
+
+        .section-header span {
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 162, 255, 0.1);
+        }
+
+        .product-header-box {
+            height: 180px;
+            background: linear-gradient(180deg, #0b1523, #050810);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .product-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-tag {
+            background: rgba(0, 162, 255, 0.1);
+            border: 1px solid var(--primary);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .price-tag {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 1rem;
+        }
+
+        .price-tag span {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .btn-order-item {
+            background: rgba(0, 162, 255, 0.1);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            display: block;
+        }
+
+        .btn-order-item:hover {
+            background: var(--primary);
+            color: var(--text-white);
+        }
+
+        /* Delivery Notice Callout */
+        .notice-banner {
+            background: linear-gradient(90deg, rgba(11, 15, 25, 0.9), rgba(0, 162, 255, 0.08));
+            border: 1px solid var(--card-border);
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .notice-icon {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .notice-text h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .notice-text p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            border-top: 1px solid var(--card-border);
+            padding: 4rem 2rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            max-width: 280px;
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            color: var(--text-white);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.75rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            border-top: 1px solid var(--card-border);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 968px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 2.75rem;
+            }
+            .hero-content p {
+                margin: 0 auto 1.5rem auto;
+            }
+            .delivery-alert-box {
+                margin: 0 auto 2rem auto;
+                max-width: 550px;
+                border-left: none;
+                border-top: 4px solid var(--primary);
+                border-radius: 0 0 12px 12px;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-badges {
+                justify-content: center;
+            }
+            .hero-visual {
+                display: none;
+            }
+            nav {
+                display: none;
+            }
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .notice-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo-area">
+                <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="46" fill="#0B0F19" stroke="#00A2FF" stroke-width="4"/>
+                    <circle cx="50" cy="50" r="41" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+                    <path d="M50 25 L65 45 L50 40 L35 45 Z" fill="#00A2FF"/>
+                    <rect x="38" y="42" width="24" height="24" rx="4" transform="rotate(45 50 54)" fill="#4CC3FF" stroke="#FFFFFF" stroke-width="2"/>
+                    <path d="M50 44 L58 52 L50 60 L42 52 Z" fill="#FFFFFF" opacity="0.8"/>
+                </svg>
+                <div class="brand-name">BLUE ROCK <span>ICE CO.</span></div>
+            </a>
+            <nav>
+                <a href="#products">Products & Pricing</a>
+                <a href="#delivery">3–5 Day Delivery</a>
+                <a href="#how-to-order">How to Order</a>
+                <a href="#about">About</a>
+            </nav>
+            <div class="header-cta">
+                <a href="tel:0785971701" class="phone-badge">📞 078 597 1701</a>
+                <a href="https://wa.me/27785971701" target="_blank" class="btn-whatsapp">WhatsApp</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>PURE ICE.<br><span>DELIVERED DIRECT.</span></h1>
+                <p>South Africa’s reliable bulk ice delivery partner. Order packaged ice bags and cups of ice directly to your business, event, or tavern. Clean, cold, and convenient.</p>
+                
+                <div class="delivery-alert-box">
+                    <strong>🚚 3–5 Day Standard Delivery across South Africa</strong><br>
+                    Note: We operate 100% via delivery — no physical storefront or walk-ins.
+                </div>
+
+                <div class="hero-actions">
+                    <a href="https://wa.me/27785971701" target="_blank" class="btn-hero-order">💬 Order via WhatsApp (078 597 1701)</a>
+                    <a href="tel:0785971701" class="btn-hero-call">Call 078 597 1701</a>
+                </div>
+                <div class="hero-badges">
+                    <div class="badge-item"><span class="badge-icon">✓</span> South Africa Nationwide</div>
+                    <div class="badge-item"><span class="badge-icon">✓</span> 3–5 Day Delivery</div>
+                    <div class="badge-item"><span class="badge-icon">✓</span> Delivery-Only Service</div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="ice-card-preview">
+                    <div class="preview-badge">SOUTH AFRICA</div>
+                    <svg width="120" height="120" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 1rem;">
+                        <circle cx="50" cy="50" r="44" fill="#0B0F19" stroke="#00A2FF" stroke-width="4"/>
+                        <path d="M50 22 L62 42 L50 37 L38 42 Z" fill="#00A2FF"/>
+                        <rect x="38" y="40" width="24" height="24" rx="4" transform="rotate(45 50 52)" fill="#4CC3FF" stroke="#FFFFFF" stroke-width="2"/>
+                    </svg>
+                    <h3 style="font-size: 1.4rem; font-weight: 800; color: #FFFFFF; margin-bottom: 0.5rem;">BLUE ROCK ICE</h3>
+                    <p style="font-size: 0.85rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1rem;">ZAR Prices • Delivery Only</p>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 1.25rem;">Packaged Ice (3kg & 7kg)<br>Ice Cups (350ml & 500ml)</p>
+                    <div style="background: rgba(0, 162, 255, 0.1); border: 1px solid rgba(0, 162, 255, 0.2); padding: 0.65rem; border-radius: 10px; font-size: 0.8rem; color: #E2E8F0;">
+                        🚚 Standard 3–5 Day Delivery
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section-container">
+        <div class="section-header">
+            <span>Our Product Range</span>
+            <h2>Pure Ice, Straight to Your Location</h2>
+            <p>From convenient drinking cups of ice to bulk ice bags for taverns, retail, and events.</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-header-box">
+                    <div class="product-icon">🧊</div>
+                    <div class="product-tag">PACKAGED ICE</div>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title">3kg Ice Bag</h3>
+                        <p class="product-desc">Convenient, food-grade ice cubes. Great for domestic coolers, retail, and small functions.</p>
+                    </div>
+                    <div>
+                        <div class="price-tag">R25 <span>ZAR</span></div>
+                        <a href="https://wa.me/27785971701?text=Hi%20Blue%20Rock%20Ice,%20I'd%20like%20to%20order%20the%203kg%20ice%20bags" target="_blank" class="btn-order-item">Order via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-header-box">
+                    <div class="product-icon">❄️</div>
+                    <div class="product-tag">POPULAR BULK</div>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title">7kg Ice Bag</h3>
+                        <p class="product-desc">Bulk packaged ice cubes. Perfect for taverns, bars, caterers, festivals, and heavy-duty cooling.</p>
+                    </div>
+                    <div>
+                        <div class="price-tag">R35 <span>ZAR</span></div>
+                        <a href="https://wa.me/27785971701?text=Hi%20Blue%20Rock%20Ice,%20I'd%20like%20to%20order%20the%207kg%20ice%20bags" target="_blank" class="btn-order-item">Order via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-header-box">
+                    <div class="product-icon">🥤</div>
+                    <div class="product-tag">CONVENIENCE CUP</div>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title">350ml Cup of Ice</h3>
+                        <p class="product-desc">Chilled, ready-to-use cups filled with ice. Great for parties, event drinks, and quick service.</p>
+                    </div>
+                    <div>
+                        <div class="price-tag">R13 <span>ZAR</span></div>
+                        <a href="https://wa.me/27785971701?text=Hi%20Blue%20Rock%20Ice,%20I'd%20like%20to%20order%20the%20350ml%20cups%20of%20ice" target="_blank" class="btn-order-item">Order via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-header-box">
+                    <div class="product-icon">🥤</div>
+                    <div class="product-tag">LARGE CUP</div>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title">500ml Cup of Ice</h3>
+                        <p class="product-desc">Large convenience cups of pure ice. Perfect for festivals, outdoor events, and high-volume beverage service.</p>
+                    </div>
+                    <div>
+                        <div class="price-tag">R17 <span>ZAR</span></div>
+                        <a href="https://wa.me/27785971701?text=Hi%20Blue%20Rock%20Ice,%20I'd%20like%20to%20order%20the%20500ml%20cups%20of%20ice" target="_blank" class="btn-order-item">Order via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notice banner -->
+        <div class="notice-banner">
+            <div class="notice-icon">🚚</div>
+            <div class="notice-text">
+                <h4>Important: Delivery-Only Operations</h4>
+                <p>Blue Rock Ice Co. operates exclusively as a delivery service across South Africa with a <strong>3 to 5 day standard delivery window</strong>. We do not have a physical storefront or walk-in retail location.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo-area">
+                    <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="46" fill="#0B0F19" stroke="#00A2FF" stroke-width="4"/>
+                        <circle cx="50" cy="50" r="41" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <path d="M50 25 L65 45 L50 40 L35 45 Z" fill="#00A2FF"/>
+                        <rect x="38" y="42" width="24" height="24" rx="4" transform="rotate(45 50 54)" fill="#4CC3FF" stroke="#FFFFFF" stroke-width="2"/>
+                    </svg>
+                    <div class="brand-name">BLUE ROCK <span>ICE CO.</span></div>
+                </div>
+                <p>Reliable commercial and event ice supply delivered directly across South Africa. Clean, filtered, long-lasting ice.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Products & Prices</h4>
+                <ul>
+                    <li>3kg Ice Bag — R25</li>
+                    <li>7kg Ice Bag — R35</li>
+                    <li>350ml Cup of Ice — R13</li>
+                    <li>500ml Cup of Ice — R17</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Delivery Policy</h4>
+                <ul>
+                    <li>Standard 3–5 Day Delivery</li>
+                    <li>South Africa Nationwide</li>
+                    <li>Delivery-Only Service</li>
+                    <li>No Walk-In Store / No Physical Shop</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact & Orders</h4>
+                <ul>
+                    <li style="color: var(--text-white); font-weight: 600;">📞 Call: 078 597 1701</li>
+                    <li style="color: var(--whatsapp-green); font-weight: 600;">💬 WhatsApp: 078 597 1701</li>
+                    <li>🇿🇦 Based in South Africa</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 Blue Rock Ice Co. All rights reserved.</div>
+            <div>South Africa Delivery Only • No Walk-Ins • Strictly Delivery</div>
+        </div>
+    </footer>
+
+</body>
+</html>
